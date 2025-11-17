@@ -5,8 +5,8 @@ const GITHUB_OAUTH_URL = 'https://github.com/login/oauth';
 
 // WARNING: Storing Client ID and Secret on the frontend is insecure and should only be done for demonstration purposes.
 // In a production application, the token exchange should happen on a backend server.
-const GITHUB_CLIENT_ID = 'Ov23li1FK2tzlEDmFyWE';
-const GITHUB_CLIENT_SECRET = 'c80c89733079c6f765935bcef3c99e5a344bf637'; // IMPORTANT: This secret is compromised. Generate a new one on GitHub.
+const GITHUB_CLIENT_ID = import.meta.env.VITE_GITHUB_CLIENT_ID || '';
+const GITHUB_CLIENT_SECRET = import.meta.env.VITE_GITHUB_CLIENT_SECRET || '';
 
 // A proxy is needed to bypass CORS restrictions when making the token request from the browser.
 // This is for demo purposes. In production, use a secure backend.

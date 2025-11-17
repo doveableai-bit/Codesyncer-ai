@@ -7,7 +7,7 @@ import FilePreview from './components/FilePreview';
 import GithubSync from './components/GithubSync';
 import { exchangeCodeForToken, getGithubUser } from './services/githubService';
 
-const GITHUB_CLIENT_ID = 'Ov23li1FK2tzlEDmFyWE';
+const GITHUB_CLIENT_ID = import.meta.env.VITE_GITHUB_CLIENT_ID || '';
 const GITHUB_TOKEN_KEY = 'github_access_token';
 
 
@@ -99,8 +99,8 @@ function App() {
   
   const handleConnect = () => {
     // Redirect to GitHub for authorization.
-    // The redirect URI must match the "Authorization callback URL" in the GitHub OAuth App settings.
-    const redirectUri = 'https://codersync-ai.vercel.app/auth/callback';
+    // Use current domain for redirect URI so it works on any deployment (Replit, Vercel, etc.)
+    const redirectUri = `${window.location.origin}/`;
     const scope = 'repo user';
     const githubAuthUrl = `https://github.com/login/oauth/authorize?client_id=${GITHUB_CLIENT_ID}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${scope}`;
     window.location.href = githubAuthUrl;

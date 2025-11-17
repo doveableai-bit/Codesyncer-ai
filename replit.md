@@ -54,8 +54,24 @@ The app runs on port 5000 using Vite's development server with HMR enabled.
   - Added HMR configuration for Replit's proxy
   - Configured deployment settings
   - Integrated Gemini API key from Replit Secrets
+  
+- 2024-11-17: Fixed GitHub OAuth and Security
+  - **Fixed OAuth redirect URI** to work on any domain (Replit, Vercel, etc.)
+  - Removed hardcoded GitHub credentials (security fix)
+  - Now uses environment variables: `VITE_GITHUB_CLIENT_ID` and `VITE_GITHUB_CLIENT_SECRET`
+  - Added `.env.example` file
+  - Created comprehensive setup guide in `GITHUB_OAUTH_SETUP.md`
+  - Users must create their own GitHub OAuth app (instructions provided)
+
+## Required Setup for GitHub Sync
+To enable GitHub sync functionality, you need to:
+1. Create a GitHub OAuth App (see `GITHUB_OAUTH_SETUP.md`)
+2. Add two Replit Secrets:
+   - `VITE_GITHUB_CLIENT_ID` - Your GitHub OAuth App Client ID
+   - `VITE_GITHUB_CLIENT_SECRET` - Your GitHub OAuth App Client Secret
 
 ## Security Notes
-- GitHub Client ID and Secret are visible in the code (from original import)
+- GitHub credentials are now stored as environment variables (not in code)
 - The code uses a CORS proxy for OAuth flow (demo purposes only)
 - For production, implement proper backend OAuth flow
+- Never commit `.env` files with real credentials to version control
